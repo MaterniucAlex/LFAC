@@ -1,5 +1,6 @@
+#line 2 "lex.yy.cpp"
 
-#line 3 "lex.yy.c"
+#line 4 "lex.yy.cpp"
 
 #define  YY_INT_ALIGNED short int
 
@@ -545,8 +546,8 @@ char *yytext;
 #line 1 "tablang.l"
 #line 4 "tablang.l"
 #include "tablang.tab.h"
-#line 549 "lex.yy.c"
-#line 550 "lex.yy.c"
+#line 550 "lex.yy.cpp"
+#line 551 "lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -765,7 +766,7 @@ YY_DECL
 	{
 #line 7 "tablang.l"
 
-#line 769 "lex.yy.c"
+#line 770 "lex.yy.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -1003,7 +1004,7 @@ YY_RULE_SETUP
 #line 41 "tablang.l"
 ECHO;
 	YY_BREAK
-#line 1007 "lex.yy.c"
+#line 1008 "lex.yy.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 

@@ -73,7 +73,7 @@
     void yyerror(const char* message);
 
 
-#line 77 "tablang.tab.c"
+#line 77 "tablang.tab.cpp"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -1511,7 +1511,7 @@ yyreduce:
   switch (yyn)
     {
 
-#line 1515 "tablang.tab.c"
+#line 1515 "tablang.tab.cpp"
 
       default: break;
     }
