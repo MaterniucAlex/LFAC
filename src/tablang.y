@@ -10,9 +10,14 @@
 %token BOOL_LIT INT_LIT FLOAT_LIT STRING_LIT ID
 %token FUNCTION RETURN RUN IF ELSE FOREACH IN
 %token INSERT INTO UPDATE SET DELETE FROM SELECT WHERE PRINT SHOW
-%token ASSIGN EQ
+%token ASSIGN EQ NE LE GE AND OR
 
-%nonassoc EQ '>'
+%left OR
+%left AND
+%nonassoc EQ NE '<' '>' LE GE
+%left '+' '-'
+%left '*' '/' '%'
+%precedence '!' UMINUS
 
 %start program
 
@@ -55,6 +60,15 @@ record_def : RECORD ID '{' field_defs '}' ';';
 field_defs : type ID ';' | field_defs type ID ';' ;
 var_decl : VAR type ID ';' ; 
 type : INT_TYPE | FLOAT_TYPE | STRING_TYPE | BOOL_TYPE | ID | TABLE '<' ID '>' ;
-expr : INT_LIT | FLOAT_LIT | STRING_LIT | BOOL_LIT |lvalue | call | expr EQ expr | expr '>' expr;
+expr : INT_LIT | FLOAT_LIT | STRING_LIT | BOOL_LIT | lvalue | call | record_lit
+     | '(' expr ')'
+     | '-' expr %prec UMINUS
+     | '!' expr
+     | expr '+' expr | expr '-' expr | expr '*' expr | expr '/' expr | expr '%' expr
+     | expr EQ expr | expr NE expr | expr '<' expr | expr '>' expr | expr LE expr | expr GE expr
+     | expr AND expr | expr OR expr ;
+record_lit : ID '{' field_init_list '}' ;
+           field_init_list : field_init | field_init_list ',' field_init ;
+field_init : ID ':' expr ;
 
 %%
