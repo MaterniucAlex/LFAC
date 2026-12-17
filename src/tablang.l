@@ -32,6 +32,12 @@
 "Show"        return SHOW;
 ":="          return ASSIGN;
 "=="          return EQ;
+"!="          return NEQ;
+"<="          return LE;
+">="          return GE;
+"&&"          return AND;
+"||"          return OR;
+"!"           return NOT;
 [0-9]+"."[0-9]+          return FLOAT_LIT;
 [0-9]+                   return INT_LIT;
 \"[^\"\n]*\"             return STRING_LIT;

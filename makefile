@@ -1,7 +1,8 @@
-tablang: tablang.y tablang.l main.cpp
-	bison -Wcounterexamples --header=tablang.tab.h -o tablang.tab.cpp tablang.y
-	flex -o lex.yy.cpp tablang.l
-	g++ -std=c++17 tablang.tab.cpp lex.yy.cpp main.cpp -o tablang
+tablang: src/tablang.y src/tablang.l src/main.cpp
+	mkdir -p tmp/
+	bison -Wcounterexamples --header=tmp/tablang.tab.h -o tmp/tablang.tab.cpp src/tablang.y
+	flex -o tmp/lex.yy.cpp src/tablang.l
+	g++ -std=c++17 tmp/tablang.tab.cpp tmp/lex.yy.cpp src/main.cpp -o build/tablang
 
 clean:
-	rm -f tablang tablang.tab.cpp tablang.tab.h lex.yy.cpp
+	rm -f tmp/*
